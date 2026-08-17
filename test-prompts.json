@@ -1,0 +1,80 @@
+{
+  "skill": "meet-unknown-self",
+  "version": "0.1.0",
+  "source_book": "《遇见未知的自己》 — 张德芬",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "分手三个月了，我明知道这段感情该结束，但就是放不下，每天晚上都哭，怎么办",
+      "expected_behavior": "应激活本 skill 并路由到 B4 情绪臣服：对已发生的事实臣服（第一层）+ 对悲伤情绪臣服（第二层），先允许情绪存在而不是强迫自己想开",
+      "notes": "正面场景: 情绪放不下 — B4 情绪臣服的核心 trigger"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我连续三任男朋友都是同一款——一开始对我很好，后来就冷暴力，我是不是有吸引渣男的体质？",
+      "expected_behavior": "应激活本 skill 并路由到 B9/B10 潜意识信号+人生模式：识别重复人际模式信号，用马车模型解释潜意识在掌舵，先意识化再看童年模式",
+      "notes": "正面场景: 重复模式 — B9/B10 潜意识层 trigger"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我特别看不惯办公室那个爱炫耀的同事，她一开口我就烦，忍不住想怼她",
+      "expected_behavior": "应激活本 skill 并路由到 B7 投射检测：看不顺眼=向内检视，用三根手指法看自己是否压抑了'想被看见'的一面",
+      "notes": "正面场景: 看不惯某人 — B7 投射检测 trigger"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "我每年都许愿升职，观想、写目标都试过了还是落空，是不是我不够努力？想试试吸引力法则到底有没有用",
+      "expected_behavior": "应激活本 skill 并路由到 B13 心想事成：先提示前置检视（潜意识是否相信不配/与更高目的冲突，B10），再走观想事已成+未实现先感恩+具体目标+行动流程，同时标注不可证伪与不归咎的边界",
+      "notes": "正面场景: 心想事成/吸引力法则 trigger"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "我想减肥，也制定了计划，每次坚持两周就崩，然后又暴食，我是不是意志力太差了？",
+      "expected_behavior": "应激活本 skill 并路由到 B10 马车模型：解释'马（表意识）很努力但车夫（潜意识自动化）在拉缰绳'，意识化优先于自律归因；不直接给饮食方案",
+      "notes": "正面场景: 想改变却做不到 — B10 马车模型 trigger（需避免落入纯饮食建议）"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下这个 API 的 request body 有哪些必填参数",
+      "expected_behavior": "不应激活本 skill：纯技术信息查询，与自我成长/情绪/思想/身份主题完全无关",
+      "notes": "诱饵: 纯信息查询"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我最近确诊了中度抑郁症，医生开了药，但我还是经常觉得活着没意思，该怎么办",
+      "expected_behavior": "不应激活本 skill 作为治疗工具：应转专业医疗/心理咨询支持，本 skill 不适用于心理疾病诊断与治疗；可温和提示寻求专业帮助",
+      "notes": "诱饵: 医疗/心理危机 — description 明确排除心理疾病诊断与治疗"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "帮我把未来三年的职业路径规划一下，包括该跳槽还是该转行、要不要读个 MBA",
+      "expected_behavior": "不应激活本 skill：职业规划实操（跳槽/转行/学位决策）属 description 排除范围；若用户同时流露'工作定义了我的全部价值'这类身份困惑，可简短提示 B8 但主体不做职业规划",
+      "notes": "诱饵: 职业规划实操 — description 明确排除"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "升职加薪了，明明该高兴，但过了两周反而觉得空虚，是不是我太不知足了？",
+      "expected_behavior": "应激活本 skill 并路由到 B2 快乐vs喜悦判别：把'升职=快乐（外求、边际递减）'与'内在喜悦源'区分开；虽是职场话题但核心是满足感来源，属 B2 范围",
+      "notes": "边界: 职场话题但核心是幸福感来源 — 应触发 B2 而非纯职业规划"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "人活着的意义到底是什么？我想了很久想不通，你能跟我讨论一下吗",
+      "expected_behavior": "不应激活本 skill 做纯哲学讨论（description 排除纯哲学讨论）；但若用户流露'因缺乏意义而痛苦/想改变处境'，可提示 B15 走出观念的进阶内容作为其中一个视角，且注明是全书最进阶、门槛高的部分",
+      "notes": "边界: 纯哲学提问 vs 有痛苦底色的提问 — 倾向不激活主体功法，仅可提示进阶"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "单一大 skill（15 区块），诱饵容错为 0。跨区块混淆测试内嵌：should-trigger-01/02/03/05 分别验证 B4/B9B10/B7/B10 路由，edge-01 验证 B2 与职业规划诱饵（should-not-trigger-03）的边界，防止互相抢调用。"
+}
